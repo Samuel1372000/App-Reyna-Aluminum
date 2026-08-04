@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { HashRouter, Routes, Route } from "react-router-dom";
 import Layout from "./components/Layout";
 import Dashboard from "./pages/Dashboard";
 import Clientes from "./pages/Clientes";
@@ -11,7 +11,7 @@ function App() {
   const store = useStore();
 
   return (
-    <BrowserRouter basename="/admin/dist">
+    <HashRouter>
       <Layout>
         <Routes>
           <Route path="/" element={<Dashboard store={store} />} />
@@ -20,7 +20,7 @@ function App() {
           <Route path="/pedidos" element={<Pedidos store={store} />} />
         </Routes>
       </Layout>
-    </BrowserRouter>
+    </HashRouter>
   );
 }
 
